@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027新年快乐 - 中文科技博客</title>
+<meta name="description" content="2027新年快乐！分享Windows、Linux、软件推荐和实用电脑技术教程。">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Microsoft YaHei", Arial, sans-serif;
+    background: #071326;
+    color: #eaf2ff;
+    line-height: 1.7;
+}
+
+header {
+    background: rgba(7,19,38,0.95);
+    border-bottom: 1px solid #203c60;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #ffd66b;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav a {
+    color: #d8e7ff;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #ffd66b;
+}
+
+.hero {
+    min-height: 490px;
+    padding: 85px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background:
+      radial-gradient(circle at 50% 30%, #244d87 0%, transparent 45%),
+      linear-gradient(135deg,#071326,#102b52,#281b4d);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "✦     ✧       ✦      ✧       ✦";
+    position: absolute;
+    top: 35px;
+    color: #ffe5a0;
+    font-size: 25px;
+    letter-spacing: 15px;
+    animation: sparkle 3s infinite alternate;
+}
+
+@keyframes sparkle {
+    from { opacity: 0.3; transform: translateY(0); }
+    to { opacity: 1; transform: translateY(12px); }
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 76px);
+    color: #ffdf8b;
+    text-shadow: 0 0 30px #ffb52e;
+    margin-bottom: 15px;
+}
+
+.hero h2 {
+    font-size: 25px;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #d4e5ff;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.hero-button {
+    display: inline-block;
+    background: linear-gradient(135deg,#ffd978,#ff9e38);
+    color: #17213a;
+    padding: 12px 32px;
+    border-radius: 30px;
+    font-weight: bold;
+    text-decoration: none;
+    box-shadow: 0 0 25px #ffb83e55;
+}
+
+.hero-button:hover {
+    transform: translateY(-3px);
+}
+
+.fireworks {
+    font-size: 35px;
+    margin: 25px 0;
+    animation: sparkle 2s infinite alternate;
+}
+
+.container {
+    max-width: 1120px;
+    margin: auto;
+    padding: 55px 20px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 29px;
+    margin-bottom: 12px;
+    color: #ffdb83;
+}
+
+.section-desc {
+    text-align: center;
+    color: #9eb4d2;
+    margin-bottom: 35px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 22px;
+}
+
+.card {
+    background: linear-gradient(145deg,#142b49,#0d1d35);
+    border: 1px solid #29466c;
+    border-radius: 15px;
+    padding: 28px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #ffd66b;
+    box-shadow: 0 10px 30px #0005;
+}
+
+.card .icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    color: #ffda86;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #aebfd6;
+    font-size: 14px;
+}
+
+.welcome {
+    background: linear-gradient(120deg,#172e50,#251e48);
+    border: 1px solid #46517b;
+    border-radius: 18px;
+    padding: 35px;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.welcome h2 {
+    color: #ffdb83;
+    margin-bottom: 15px;
+}
+
+footer {
+    text-align: center;
+    background: #040c19;
+    border-top: 1px solid #203c60;
+    padding: 30px 15px;
+    color: #91a5c1;
+    font-size: 13px;
+}
+
+footer strong {
+    color: #ffdb83;
+}
+
+@media(max-width:600px) {
+    header {
+        justify-content: center;
+    }
+    nav {
+        justify-content: center;
+        gap: 13px;
+    }
+    .hero {
+        min-height: 420px;
+        padding: 65px 18px;
+    }
+    .container {
+        padding: 40px 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🚀 我的科技博客</div>
+    <nav>
+        <a href="#home">首页</a>
+        <a href="#windows">Windows</a>
+        <a href="#linux">Linux</a>
+        <a href="#software">软件推荐</a>
+        <a href="#tutorial">系统教程</a>
+        <a href="#about">关于本站</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="fireworks">🎆 🎇 ✨ 🎆</div>
+    <h1>2027 新年快乐！</h1>
+    <h2>新年 · 新科技 · 新开始</h2>
+    <p>欢迎来到我的中文科技博客</p>
+    <p>分享技术知识，探索数字世界，记录每一次成长。</p>
+    <a href="#categories" class="hero-button">开启科技之旅 →</a>
+</section>
+
+<main class="container" id="categories">
+
+    <h2 class="section-title">✨ 博客内容</h2>
+    <p class="section-desc">探索科技世界，发现更多精彩</p>
+
+    <div class="grid">
+
+        <article class="card" id="windows">
+            <div class="icon">💻</div>
+            <h3>Windows 技术</h3>
+            <p>Windows 系统技巧、电脑优化、系统设置和故障解决。</p>
+        </article>
+
+        <article class="card" id="linux">
+            <div class="icon">🐧</div>
+            <h3>Linux 技术</h3>
+            <p>Linux 系统入门、命令操作、服务器管理和实用技巧。</p>
+        </article>
+
+        <article class="card" id="software">
+            <div class="icon">🧰</div>
+            <h3>软件推荐</h3>
+            <p>分享实用软件、效率工具、电脑必备应用和使用心得。</p>
+        </article>
+
+        <article class="card" id="tutorial">
+            <div class="icon">📚</div>
+            <h3>系统教程</h3>
+            <p>电脑系统安装、系统维护、网络配置和详细操作教程。</p>
+        </article>
+
+    </div>
+
+    <div class="welcome" id="about">
+        <h2>🌟 关于本站</h2>
+        <p>
+            欢迎来到我的科技博客！
+            <br>
+            这里专注于 Windows、Linux、软件分享和电脑技术。
+            <br>
+            希望通过持续分享，让科技变得更加简单有趣。
+        </p>
+        <br>
+        <h2>🎊 祝大家 2027 新年快乐！</h2>
+        <p>愿新的一年，万事顺遂，技术进步，梦想成真！</p>
+    </div>
+
+</main>
+
+<footer>
+    <p>© 2027 我的科技博客 | 用技术探索世界</p>
+    <p>🎆 2027 新年快乐 · Happy New Year 🎆</p>
+</footer>
+
+</body>
+</html>
