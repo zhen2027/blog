@@ -1,168 +1,132 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#071b43">
-  <meta name="description" content="西部天下中文科技博客，分享技术知识，探索数字世界，记录每一次成长。">
-  <title>西部天下中文科技博客｜2027 新年快乐</title>
-  <style>
-    :root {
-      --navy: #071b43;
-      --blue: #123c78;
-      --gold: #ffd978;
-      --text: #edf4ff;
-      --muted: #b9c9e5;
-      --panel: rgba(13, 31, 69, .72);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei",
-                   "PingFang SC", "Noto Sans CJK SC", sans-serif;
-      background:
-        radial-gradient(circle at 15% 5%, rgba(70,129,255,.22), transparent 32rem),
-        linear-gradient(145deg, #06152f, #102b5b 55%, #111d48);
-      min-height: 100vh;
-    }
-    a { color: inherit; text-decoration: none; }
-    .site-header {
-      width: min(1160px, calc(100% - 40px));
-      margin: 0 auto;
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-    .brand { font-size: 18px; font-weight: 800; letter-spacing: .04em; }
-    .brand span { color: var(--gold); }
-    nav { display: flex; gap: 26px; color: #d5e2f8; font-size: 14px; }
-    nav a:hover { color: var(--gold); }
-    .hero-wrap { width: min(1240px, calc(100% - 32px)); margin: 18px auto 0; }
-    .hero {
-      position: relative;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,.18);
-      border-radius: 26px;
-      background: #0b2453;
-      box-shadow: 0 24px 80px rgba(0,0,0,.35);
-    }
-    .hero img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 9;
-      object-fit: cover;
-    }
-    .hero-link {
-      display: block;
-      width: fit-content;
-      margin: 22px auto 0;
-      padding: 14px 28px;
-      border-radius: 999px;
-      color: #172b50;
-      background: linear-gradient(110deg, #ffe28b, #ffad45);
-      font-weight: 800;
-      box-shadow: 0 8px 28px rgba(255,183,73,.24);
-      transition: transform .2s ease, box-shadow .2s ease;
-    }
-    .hero-link:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(255,183,73,.34); }
-    .intro { text-align: center; padding: 52px 20px 24px; }
-    .eyebrow { color: var(--gold); font-size: 12px; font-weight: 800; letter-spacing: .22em; }
-    h1 { margin: 12px 0; font-size: clamp(26px, 4vw, 40px); }
-    .intro p { margin: 0 auto; max-width: 650px; color: var(--muted); line-height: 1.9; }
-    .content { width: min(1080px, calc(100% - 40px)); margin: 18px auto 70px; }
-    .section-title { text-align: center; margin: 30px 0 24px; }
-    .section-title h2 { margin: 0 0 8px; font-size: 25px; }
-    .section-title p { margin: 0; color: var(--muted); font-size: 14px; }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .card {
-      min-height: 170px;
-      padding: 25px;
-      border: 1px solid rgba(185,209,255,.16);
-      border-radius: 18px;
-      background: var(--panel);
-      backdrop-filter: blur(12px);
-      transition: transform .2s ease, border-color .2s ease;
-    }
-    .card:hover { transform: translateY(-4px); border-color: rgba(255,217,120,.55); }
-    .card .icon { font-size: 28px; }
-    .card h3 { margin: 14px 0 8px; font-size: 18px; }
-    .card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
-    footer {
-      padding: 25px 20px 36px;
-      text-align: center;
-      color: #9eb1d1;
-      border-top: 1px solid rgba(255,255,255,.1);
-      font-size: 13px;
-    }
-    @media (max-width: 720px) {
-      .site-header { width: calc(100% - 28px); min-height: 68px; }
-      .brand { font-size: 15px; }
-      nav { gap: 13px; font-size: 12px; }
-      .hero-wrap { width: calc(100% - 20px); margin-top: 8px; }
-      .hero { border-radius: 14px; }
-      .cards { grid-template-columns: 1fr; }
-      .intro { padding-top: 38px; }
-    }
-    @media (max-width: 420px) {
-      .site-header { align-items: flex-start; flex-direction: column; justify-content: center; gap: 8px; padding: 12px 0; }
-      nav { flex-wrap: wrap; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b43">
+<meta name="description" content="西部天下中文科技博客，分享技术知识，探索数字世界，记录每一次成长。">
+<title>西部天下中文科技博客｜2027 新年快乐</title>
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;min-height:100vh;color:#f4f7ff;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+    background:radial-gradient(circle at 50% 0%,#193e79 0,#091b3e 48%,#080f2b 100%);
+  }
+  .topbar{width:min(1160px,calc(100% - 36px));height:72px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .brand{font-weight:800;font-size:18px;letter-spacing:.04em}.brand b{color:#ffd978}
+  nav{display:flex;gap:24px;font-size:14px;color:#dce7ff}nav a{color:inherit;text-decoration:none}nav a:hover{color:#ffd978}
+  .hero-shell{width:min(1240px,calc(100% - 28px));margin:14px auto 0}
+  .hero{position:relative;overflow:hidden;border-radius:24px;border:1px solid rgba(255,255,255,.2);box-shadow:0 25px 90px rgba(0,0,0,.42);isolation:isolate;background:#0b2453}
+  .hero-bg{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+  #fireworks{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+  .hero-glow{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(4,13,38,.04),rgba(4,13,38,.08))}
+  .hero-cta{display:block;width:max-content;margin:22px auto 0;padding:14px 30px;border-radius:999px;background:linear-gradient(110deg,#ffe58e,#ffad43);color:#172b50;text-decoration:none;font-weight:900;box-shadow:0 8px 28px rgba(255,183,73,.25);transition:.2s}
+  .hero-cta:hover{transform:translateY(-3px);box-shadow:0 12px 34px rgba(255,183,73,.4)}
+  .intro{text-align:center;padding:54px 20px 24px}.eyebrow{font-size:12px;letter-spacing:.22em;color:#ffdc86;font-weight:800}
+  h1{font-size:clamp(26px,4vw,40px);margin:12px 0}.intro p{max-width:680px;margin:auto;color:#c2d1ec;line-height:1.9}
+  .content{width:min(1080px,calc(100% - 36px));margin:24px auto 70px}
+  .section-title{text-align:center;margin:30px 0 24px}.section-title h2{margin:0 0 8px;font-size:25px}.section-title p{margin:0;color:#b9c9e5;font-size:14px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{padding:25px;min-height:170px;border:1px solid rgba(185,209,255,.17);border-radius:18px;background:rgba(13,31,69,.72);backdrop-filter:blur(12px);transition:.2s}
+  .card:hover{transform:translateY(-4px);border-color:rgba(255,217,120,.55)}.icon{font-size:28px}.card h3{margin:14px 0 8px;font-size:18px}.card p{margin:0;color:#b9c9e5;font-size:14px;line-height:1.75}
+  footer{text-align:center;padding:25px 20px 36px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;color:#9eb1d1}
+  @media(max-width:720px){.topbar{width:calc(100% - 26px);height:auto;min-height:68px;align-items:flex-start;flex-direction:column;justify-content:center;padding:12px 0;gap:9px}.brand{font-size:15px}nav{gap:16px;font-size:12px}.hero-shell{width:calc(100% - 14px);margin-top:8px}.hero{border-radius:13px}.cards{grid-template-columns:1fr}.intro{padding-top:38px}}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero-cta,.card{transition:none}}
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="#top">西部天下<span> · </span>中文科技博客</a>
-    <nav aria-label="主导航">
-      <a href="#top">首页</a>
-      <a href="#topics">技术领域</a>
-      <a href="#about">关于本站</a>
-    </nav>
-  </header>
+<header class="topbar">
+  <a class="brand" href="#top" style="color:inherit;text-decoration:none">西部天下 <b>·</b> 中文科技博客</a>
+  <nav aria-label="主导航"><a href="#top">首页</a><a href="#topics">技术领域</a><a href="#about">关于本站</a></nav>
+</header>
 
-  <main id="top">
-    <section class="hero-wrap" aria-label="2027 新年主题">
-      <div class="hero">
-        <img src="2027-new-year-banner.png" alt="2027 新年快乐！新年、新科技、新开始。西部天下中文科技博客。">
-      </div>
-      <a class="hero-link" href="#topics">探索科技内容 ↓</a>
-    </section>
+<main id="top">
+  <section class="hero-shell" aria-label="2027 新年主题">
+    <div class="hero">
+      <img class="hero-bg" src="2027-new-year-banner.png" alt="2027 新年快乐！新年、新科技、新开始。西部天下中文科技博客。">
+      <div class="hero-glow"></div>
+      <canvas id="fireworks" aria-hidden="true"></canvas>
+    </div>
+    <a class="hero-cta" href="#topics">开启科技之旅 ↓</a>
+  </section>
 
-    <section class="intro" id="about">
-      <div class="eyebrow">WELCOME TO MY TECH BLOG</div>
-      <h1>分享技术知识，探索数字世界</h1>
-      <p>欢迎来到西部天下中文科技博客。这里记录实用的电脑技巧、系统体验与数字工具，和你一起发现科技带来的更多可能。</p>
-    </section>
+  <section class="intro" id="about">
+    <div class="eyebrow">WELCOME TO MY TECH BLOG</div>
+    <h1>分享技术知识，探索数字世界</h1>
+    <p>欢迎来到西部天下中文科技博客。这里记录实用的电脑技巧、系统体验与数字工具，和你一起发现科技带来的更多可能。</p>
+  </section>
 
-    <section class="content" id="topics">
-      <div class="section-title">
-        <h2>探索技术世界</h2>
-        <p>从日常电脑使用，到开源系统与实用工具</p>
-      </div>
-      <div class="cards">
-        <article class="card">
-          <div class="icon" aria-hidden="true">💻</div>
-          <h3>Windows 技巧</h3>
-          <p>系统设置、故障排查、性能优化与实用操作分享。</p>
-        </article>
-        <article class="card">
-          <div class="icon" aria-hidden="true">🌐</div>
-          <h3>开源系统</h3>
-          <p>探索 Linux、开源项目与不同操作系统的使用体验。</p>
-        </article>
-        <article class="card">
-          <div class="icon" aria-hidden="true">🧰</div>
-          <h3>软件与工具</h3>
-          <p>发现值得尝试的软件、在线服务和提高效率的小工具。</p>
-        </article>
-      </div>
-    </section>
-  </main>
+  <section class="content" id="topics">
+    <div class="section-title"><h2>探索技术世界</h2><p>从日常电脑使用，到开源系统与实用工具</p></div>
+    <div class="cards">
+      <article class="card"><div class="icon">💻</div><h3>Windows 技巧</h3><p>系统设置、故障排查、性能优化与实用操作分享。</p></article>
+      <article class="card"><div class="icon">🌐</div><h3>开源系统</h3><p>探索 Linux、开源项目与不同操作系统的使用体验。</p></article>
+      <article class="card"><div class="icon">🧰</div><h3>软件与工具</h3><p>发现值得尝试的软件、在线服务和提高效率的小工具。</p></article>
+    </div>
+  </section>
+</main>
+<footer>© 2027 西部天下中文科技博客 · 分享技术知识，探索数字世界</footer>
 
-  <footer>© 2027 西部天下中文科技博客 · 分享技术知识，探索数字世界</footer>
+<script>
+(() => {
+  const canvas = document.getElementById('fireworks');
+  const ctx = canvas.getContext('2d');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w = 0, h = 0, dpr = 1, lastLaunch = 0;
+  const rockets = [], particles = [];
+  const colors = ['#ffe58a','#ff8cc8','#8be8ff','#ffffff','#ffad65','#b7a0ff','#a5ffcf'];
+
+  function resize(){
+    const rect = canvas.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = rect.width; h = rect.height;
+    canvas.width = Math.round(w*dpr); canvas.height = Math.round(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  window.addEventListener('resize', resize, {passive:true});
+  resize();
+
+  function launch(){
+    const x = w*(0.12 + Math.random()*0.76);
+    const targetY = h*(0.12 + Math.random()*0.42);
+    rockets.push({x, y:h*1.02, vx:(Math.random()-.5)*1.1, vy:-(4.2+Math.random()*1.8), targetY, color:colors[Math.floor(Math.random()*colors.length)]});
+  }
+  function burst(x,y,color){
+    const count = 48 + Math.floor(Math.random()*34);
+    const base = Math.random()*Math.PI*2;
+    for(let i=0;i<count;i++){
+      const a = base + i/count*Math.PI*2;
+      const speed = 1.1 + Math.random()*3.1;
+      particles.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:55+Math.random()*28,max:83,size:1.1+Math.random()*2.1,color,fade:.012+Math.random()*.008});
+    }
+    // A few bright central sparks give each burst a crisp, festive pop.
+    for(let i=0;i<12;i++){
+      const a=Math.random()*Math.PI*2, speed= Math.random()*2.2;
+      particles.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,life:24+Math.random()*20,max:44,size:1.5+Math.random()*1.8,color:'#fff5c9',fade:.03});
+    }
+  }
+  function frame(time){
+    ctx.clearRect(0,0,w,h);
+    if(!reduced && time-lastLaunch > 620 + Math.random()*480){ launch(); lastLaunch=time; }
+    for(let i=rockets.length-1;i>=0;i--){
+      const r=rockets[i]; r.x+=r.vx; r.y+=r.vy; r.vy+=.035;
+      ctx.beginPath();ctx.arc(r.x,r.y,2.1,0,Math.PI*2);ctx.fillStyle=r.color;ctx.shadowBlur=12;ctx.shadowColor=r.color;ctx.fill();ctx.shadowBlur=0;
+      if(r.y<=r.targetY || r.vy>=-.2){burst(r.x,r.y,r.color);rockets.splice(i,1);}
+    }
+    for(let i=particles.length-1;i>=0;i--){
+      const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy=p.vy*.985+.035;p.life--;
+      const alpha=Math.max(0,p.life/p.max);
+      ctx.globalAlpha=alpha;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.size,0,Math.PI*2);ctx.fillStyle=p.color;ctx.shadowBlur=7;ctx.shadowColor=p.color;ctx.fill();ctx.shadowBlur=0;
+      if(p.life<=0)particles.splice(i,1);
+    }
+    ctx.globalAlpha=1;
+    if(!reduced) requestAnimationFrame(frame);
+  }
+  if(!reduced){ resize(); requestAnimationFrame(frame); }
+})();
+</script>
 </body>
 </html>
