@@ -25,6 +25,15 @@ body {
     line-height: 1.7;
 }
 
+#fireworksCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 10;
+}
+
 header {
     background: rgba(7,19,38,0.95);
     border-bottom: 1px solid #203c60;
@@ -34,6 +43,8 @@ header {
     align-items: center;
     flex-wrap: wrap;
     gap: 15px;
+    position: relative;
+    z-index: 2;
 }
 
 .logo {
@@ -104,7 +115,7 @@ nav a:hover {
 .hero p {
     color: #d4e5ff;
     font-size: 16px;
-    margin-bottom: 30px;
+    margin-bottom: 20px;
 }
 
 .hero-button {
@@ -116,6 +127,7 @@ nav a:hover {
     font-weight: bold;
     text-decoration: none;
     box-shadow: 0 0 25px #ffb83e55;
+    transition: 0.3s;
 }
 
 .hero-button:hover {
@@ -132,6 +144,8 @@ nav a:hover {
     max-width: 1120px;
     margin: auto;
     padding: 55px 20px;
+    position: relative;
+    z-index: 1;
 }
 
 .section-title {
@@ -203,6 +217,8 @@ footer {
     padding: 30px 15px;
     color: #91a5c1;
     font-size: 13px;
+    position: relative;
+    z-index: 1;
 }
 
 footer strong {
@@ -225,10 +241,22 @@ footer strong {
         padding: 40px 16px;
     }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .hero::before,
+    .fireworks {
+        animation: none;
+    }
+}
 </style>
 </head>
 
 <body>
+
+<canvas id="fireworksCanvas"></canvas>
 
 <header>
     <div class="logo">🚀 西部天下</div>
@@ -246,7 +274,7 @@ footer strong {
     <div class="fireworks">🎆 🎇 ✨ 🎆</div>
     <h1>2027 新年快乐！</h1>
     <h2>新年 · 新科技 · 新开始</h2>
-    <p>欢迎来到我的中文科技博客</p>
+    <p>欢迎来到西部天下中文科技博客</p>
     <p>分享技术知识，探索数字世界，记录每一次成长。</p>
     <a href="#categories" class="hero-button">开启科技之旅 →</a>
 </section>
@@ -304,6 +332,103 @@ footer strong {
     <p>© 2027 西部天下 | 用技术探索世界</p>
     <p>🚀 西部天下 · 探索科技世界 🚀</p>
 </footer>
+
+<script>
+const canvas = document.getElementById("fireworksCanvas");
+const ctx = canvas.getContext("2d");
+
+let width, height;
+let particles = [];
+let lastLaunch = 0;
+
+function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+const colors = [
+    "#ffdf70",
+    "#ff5757",
+    "#58d8ff",
+    "#ff75d8",
+    "#8cff8c",
+    "#ffffff"
+];
+
+function createFirework(x, y) {
+    const color = colors[Math.floor(Math.random() * colors.length)];
+    const count = 65 + Math.floor(Math.random() * 35);
+
+    for (let i = 0; i < count; i++) {
+        const angle = Math.PI * 2 * i / count;
+        const speed = 1.5 + Math.random() * 4.5;
+
+        particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 70 + Math.random() * 30,
+            maxLife: 100,
+            color: color,
+            size: 1 + Math.random() * 2.2
+        });
+    }
+}
+
+function animate(timestamp) {
+    ctx.clearRect(0, 0, width, height);
+
+    if (timestamp - lastLaunch > 850) {
+        const x = width * (0.12 + Math.random() * 0.76);
+        const y = height * (0.12 + Math.random() * 0.48);
+
+        createFirework(x, y);
+        lastLaunch = timestamp;
+    }
+
+    for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.035;
+        p.vx *= 0.985;
+        p.vy *= 0.985;
+        p.life--;
+
+        const alpha = Math.max(0, p.life / p.maxLife);
+
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = p.color;
+        ctx.shadowBlur = 9;
+        ctx.shadowColor = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (p.life <= 0) {
+            particles.splice(i, 1);
+        }
+    }
+
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+
+    requestAnimationFrame(animate);
+}
+
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    requestAnimationFrame(animate);
+}
+</script>
 
 </body>
 </html>
