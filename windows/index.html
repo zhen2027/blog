@@ -1,123 +1,135 @@
 
+---
+---
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Windows 技术 - 西部天下</title>
-<meta name="description" content="西部天下 Windows 技术文章列表，分享系统技巧、电脑优化和故障解决。">
+<meta name="description" content="Windows 系统技巧、电脑优化、系统设置和故障解决">
 
 <style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+    box-sizing: border-box;
+}
 
 body {
+    margin: 0;
+    padding: 35px 16px;
     font-family: "Microsoft YaHei", Arial, sans-serif;
-    background: linear-gradient(135deg, #eaf6ff, #e7e6ff);
     color: #18365a;
-    line-height: 1.8;
+    background: linear-gradient(135deg, #eaf6ff, #e7e6ff);
     min-height: 100vh;
 }
 
 header {
-    padding: 18px 7%;
-    background: rgba(222,241,255,.96);
-    border-bottom: 1px solid #b8d9f2;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.logo {
-    font-size: 23px;
-    font-weight: bold;
-    color: #000;
-}
-
-header a {
-    color: #244b72;
-    text-decoration: none;
-}
-
-main {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 55px 20px;
+    max-width: 1100px;
+    margin: 0 auto 35px;
+    text-align: center;
 }
 
 h1 {
-    color: #9a6810;
-    text-align: center;
-    margin-bottom: 8px;
+    margin: 15px 0;
+    color: #a36d0b;
+    font-size: 38px;
 }
 
-.intro {
-    text-align: center;
-    color: #527493;
-    margin-bottom: 32px;
+.subtitle {
+    color: #66839d;
+    font-size: 18px;
+    margin-bottom: 35px;
 }
 
-.article-list {
-    display: grid;
-    gap: 18px;
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
 }
 
 .article {
     display: block;
-    padding: 24px 26px;
-    border-radius: 16px;
-    background: linear-gradient(145deg, #fff, #e3f3ff);
-    border: 1px solid #b9d9f0;
-    color: inherit;
+    padding: 25px 30px;
+    margin-bottom: 18px;
+    color: #18365a;
     text-decoration: none;
-    transition: .2s;
+    background: rgba(255,255,255,0.75);
+    border: 1px solid #c5dfef;
+    border-radius: 18px;
+    transition: 0.25s;
 }
 
 .article:hover {
-    transform: translateY(-4px);
-    border-color: #e6bd57;
-    box-shadow: 0 8px 24px #467da522;
+    transform: translateY(-3px);
+    background: #ffffff;
+    box-shadow: 0 8px 22px rgba(70,120,170,0.12);
 }
 
 .article h2 {
-    color: #9a6810;
-    font-size: 20px;
-    margin-bottom: 6px;
+    margin: 12px 0;
+    color: #a36d0b;
+    font-size: 23px;
 }
 
 .article p {
-    color: #496987;
-    font-size: 14px;
+    margin: 8px 0 0;
+    line-height: 1.8;
+    color: #66839d;
 }
 
 .meta {
-    color: #7892a8;
-    font-size: 12px;
-    margin-bottom: 8px;
+    color: #8198ac;
+    font-size: 13px;
 }
 
 .empty {
+    padding: 45px 20px;
     text-align: center;
-    padding: 35px 20px;
-    background: rgba(255,255,255,.7);
-    border: 1px solid #b9d9f0;
-    border-radius: 16px;
-    color: #527493;
+    background: rgba(255,255,255,0.75);
+    border: 1px solid #c5dfef;
+    border-radius: 18px;
+}
+
+.empty h2 {
+    color: #547994;
+}
+
+.empty p {
+    color: #7892a8;
 }
 
 .back {
     display: inline-block;
     margin-top: 30px;
-    color: #245b91;
+    padding: 10px 22px;
+    color: #ffffff;
     text-decoration: none;
+    background: #548bb8;
+    border-radius: 25px;
+}
+
+.back:hover {
+    background: #356e9e;
 }
 
 footer {
+    margin-top: 45px;
     text-align: center;
-    padding: 25px;
-    color: #496987;
+    color: #7892a8;
     font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 29px;
+    }
+
+    .article {
+        padding: 20px;
+    }
+
+    .article h2 {
+        font-size: 20px;
+    }
 }
 </style>
 </head>
@@ -125,59 +137,53 @@ footer {
 <body>
 
 <header>
-    <a class="logo" href="{{ '/' | relative_url }}">🚀 西部天下</a>
-    <a href="{{ '/' | relative_url }}">← 返回首页</a>
+    <h1>💻 Windows 技术</h1>
+    <div class="subtitle">
+        Windows 系统技巧、电脑优化、系统设置和故障解决
+    </div>
 </header>
 
-<main>
-
-    <h1>💻 Windows 技术</h1>
-
-    <p class="intro">
-        Windows 系统技巧、电脑优化、系统设置和故障解决
-    </p>
+<div class="container">
 
     {% assign articles = site.pages | where_exp: "item", "item.path contains 'windows/posts/'" | sort: "date" | reverse %}
 
-    <div class="article-list">
+    {% for article in articles %}
 
-        {% for article in articles %}
+    <a class="article" href="{{ article.url | relative_url }}">
 
-        <a class="article" href="{{ article.url | relative_url }}">
-
-            <div class="meta">
-                Windows 技术
-                {% if article.date %}
-                · {{ article.date | date: "%Y-%m-%d" }}
-                {% endif %}
-            </div>
-
-            <h2>{{ article.title | escape }}</h2>
-
-            {% if article.description %}
-            <p>{{ article.description | escape }}</p>
-            {% else %}
-            <p>点击查看文章详情。</p>
+        <div class="meta">
+            Windows 技术
+            {% if article.date %}
+            · {{ article.date | date: "%Y-%m-%d" }}
             {% endif %}
-
-        </a>
-
-        {% endfor %}
-
-        {% unless articles.size > 0 %}
-        <div class="empty">
-            <h2>欢迎来到 Windows 技术栏目</h2>
-            <p>目前还没有发布文章，敬请期待！</p>
         </div>
-        {% endunless %}
 
-    </div>
+        <h2>{{ article.title | escape }}</h2>
 
-    <a class="back" href="{{ '/' | relative_url }}">
-        ← 返回西部天下首页
+        {% if article.description %}
+        <p>{{ article.description | escape }}</p>
+        {% else %}
+        <p>点击查看文章详情。</p>
+        {% endif %}
+
     </a>
 
-</main>
+    {% endfor %}
+
+    {% unless articles.size > 0 %}
+    <div class="empty">
+        <h2>欢迎来到 Windows 技术栏目</h2>
+        <p>目前还没有发布文章，敬请期待！</p>
+    </div>
+    {% endunless %}
+
+    <div style="text-align:center;">
+        <a class="back" href="{{ '/' | relative_url }}">
+            ← 返回网站首页
+        </a>
+    </div>
+
+</div>
 
 <footer>
     © 2027 西部天下 | 用技术探索世界
