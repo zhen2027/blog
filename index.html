@@ -1,5 +1,4 @@
----
----
+
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -212,63 +211,6 @@ nav a:hover {
     font-size: 14px;
 }
 
-/* 四大栏目文章列表 */
-
-.posts-section {
-    margin-top: 45px;
-}
-
-.posts-category {
-    margin-bottom: 35px;
-    padding: 25px;
-    background: linear-gradient(145deg,#ffffff,#e3f3ff);
-    border: 1px solid #b9d9f0;
-    border-radius: 15px;
-}
-
-.posts-category h2 {
-    color: #9a6810;
-    margin-bottom: 18px;
-    font-size: 23px;
-}
-
-.post-item {
-    padding: 14px 0;
-    border-bottom: 1px solid #d5e7f5;
-}
-
-.post-item:last-child {
-    border-bottom: none;
-}
-
-.post-item a {
-    color: #245b91;
-    font-size: 17px;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.post-item a:hover {
-    color: #d62828;
-}
-
-.post-meta {
-    color: #7892a8;
-    font-size: 12px;
-    margin-top: 4px;
-}
-
-.post-description {
-    color: #496987;
-    font-size: 14px;
-    margin-top: 4px;
-}
-
-.no-posts {
-    color: #7892a8;
-    font-size: 14px;
-}
-
 .welcome {
     background: linear-gradient(120deg,#d9f0ff,#e8e5ff);
     border: 1px solid #b8d7ef;
@@ -302,23 +244,16 @@ footer strong {
     header {
         justify-content: center;
     }
-
     nav {
         justify-content: center;
         gap: 13px;
     }
-
     .hero {
         min-height: 420px;
         padding: 65px 18px;
     }
-
     .container {
         padding: 40px 16px;
-    }
-
-    .posts-category {
-        padding: 18px;
     }
 }
 
@@ -326,7 +261,6 @@ footer strong {
     html {
         scroll-behavior: auto;
     }
-
     .hero::before,
     .fireworks {
         animation: none;
@@ -341,7 +275,6 @@ footer strong {
 
 <header>
     <div class="logo">🚀 西部天下</div>
-
     <nav>
         <a href="#home">首页</a>
         <a href="#windows">Windows</a>
@@ -366,191 +299,36 @@ footer strong {
     <h2 class="section-title">✨ 博客内容</h2>
     <p class="section-desc">探索科技世界，发现更多精彩</p>
 
-    <!-- 四大栏目入口 -->
-
     <div class="grid">
 
-        <a class="card category-link" href="#windows" id="windows" aria-label="进入 Windows 技术文章列表">
+        <a class="card category-link" href="/windows/" id="windows" aria-label="进入 Windows 技术文章列表">
             <div class="icon">💻</div>
             <h3>Windows 技术</h3>
             <p>Windows 系统技巧、电脑优化、系统设置和故障解决。</p>
         </a>
 
-        <a class="card category-link" href="#linux" aria-label="进入 Linux 技术文章列表">
+        <article class="card" id="linux">
             <div class="icon">🐧</div>
             <h3>Linux 技术</h3>
             <p>Linux 系统入门、命令操作、服务器管理和实用技巧。</p>
-        </a>
+        </article>
 
-        <a class="card category-link" href="#software" aria-label="进入软件推荐文章列表">
+        <article class="card" id="software">
             <div class="icon">🧰</div>
             <h3>软件推荐</h3>
             <p>分享实用软件、效率工具、电脑必备应用和使用心得。</p>
-        </a>
+        </article>
 
-        <a class="card category-link" href="#tutorial" aria-label="进入系统教程文章列表">
+        <article class="card" id="tutorial">
             <div class="icon">📚</div>
             <h3>系统教程</h3>
             <p>电脑系统安装、系统维护、网络配置和详细操作教程。</p>
-        </a>
+        </article>
 
     </div>
 
-    <!-- 四大栏目最新文章 -->
-
-    <section class="posts-section">
-
-        <!-- Windows 文章 -->
-
-        <div class="posts-category" id="windows-posts">
-            <h2>💻 Windows 最新文章</h2>
-
-            {% assign windows_posts = site.pages
-              | where_exp: "p", "p.path contains 'windows/posts/'"
-              | sort: "date"
-              | reverse
-              | slice: 0, 10 %}
-
-            {% if windows_posts.size > 0 %}
-                {% for post in windows_posts %}
-                <div class="post-item">
-                    <a href="{{ post.url | relative_url }}">
-                        {{ post.title | default: post.name }}
-                    </a>
-
-                    <div class="post-meta">
-                        {% if post.date %}
-                        {{ post.date | date: "%Y-%m-%d" }}
-                        {% endif %}
-                    </div>
-
-                    {% if post.description %}
-                    <div class="post-description">
-                        {{ post.description | escape }}
-                    </div>
-                    {% endif %}
-                </div>
-                {% endfor %}
-            {% else %}
-                <p class="no-posts">暂无 Windows 文章</p>
-            {% endif %}
-        </div>
-
-        <!-- Linux 文章 -->
-
-        <div class="posts-category" id="linux-posts">
-            <h2>🐧 Linux 最新文章</h2>
-
-            {% assign linux_posts = site.pages
-              | where_exp: "p", "p.path contains 'linux/posts/'"
-              | sort: "date"
-              | reverse
-              | slice: 0, 10 %}
-
-            {% if linux_posts.size > 0 %}
-                {% for post in linux_posts %}
-                <div class="post-item">
-                    <a href="{{ post.url | relative_url }}">
-                        {{ post.title | default: post.name }}
-                    </a>
-
-                    <div class="post-meta">
-                        {% if post.date %}
-                        {{ post.date | date: "%Y-%m-%d" }}
-                        {% endif %}
-                    </div>
-
-                    {% if post.description %}
-                    <div class="post-description">
-                        {{ post.description | escape }}
-                    </div>
-                    {% endif %}
-                </div>
-                {% endfor %}
-            {% else %}
-                <p class="no-posts">暂无 Linux 文章</p>
-            {% endif %}
-        </div>
-
-        <!-- 软件推荐文章 -->
-
-        <div class="posts-category" id="software-posts">
-            <h2>🧰 软件推荐最新文章</h2>
-
-            {% assign software_posts = site.pages
-              | where_exp: "p", "p.path contains 'software/posts/'"
-              | sort: "date"
-              | reverse
-              | slice: 0, 10 %}
-
-            {% if software_posts.size > 0 %}
-                {% for post in software_posts %}
-                <div class="post-item">
-                    <a href="{{ post.url | relative_url }}">
-                        {{ post.title | default: post.name }}
-                    </a>
-
-                    <div class="post-meta">
-                        {% if post.date %}
-                        {{ post.date | date: "%Y-%m-%d" }}
-                        {% endif %}
-                    </div>
-
-                    {% if post.description %}
-                    <div class="post-description">
-                        {{ post.description | escape }}
-                    </div>
-                    {% endif %}
-                </div>
-                {% endfor %}
-            {% else %}
-                <p class="no-posts">暂无软件推荐文章</p>
-            {% endif %}
-        </div>
-
-        <!-- 系统教程文章 -->
-
-        <div class="posts-category" id="tutorial-posts">
-            <h2>📚 系统教程最新文章</h2>
-
-            {% assign tutorial_posts = site.pages
-              | where_exp: "p", "p.path contains 'tutorial/posts/'"
-              | sort: "date"
-              | reverse
-              | slice: 0, 10 %}
-
-            {% if tutorial_posts.size > 0 %}
-                {% for post in tutorial_posts %}
-                <div class="post-item">
-                    <a href="{{ post.url | relative_url }}">
-                        {{ post.title | default: post.name }}
-                    </a>
-
-                    <div class="post-meta">
-                        {% if post.date %}
-                        {{ post.date | date: "%Y-%m-%d" }}
-                        {% endif %}
-                    </div>
-
-                    {% if post.description %}
-                    <div class="post-description">
-                        {{ post.description | escape }}
-                    </div>
-                    {% endif %}
-                </div>
-                {% endfor %}
-            {% else %}
-                <p class="no-posts">暂无系统教程文章</p>
-            {% endif %}
-        </div>
-
-    </section>
-
-    <!-- 关于本站 -->
-
     <div class="welcome" id="about">
         <h2>🌟 关于西部天下</h2>
-
         <p>
             欢迎来到西部天下！
             <br>
@@ -558,9 +336,7 @@ footer strong {
             <br>
             希望通过持续分享，让科技变得更加简单有趣。
         </p>
-
         <br>
-
         <h2>🚀 西部天下 · 探索科技世界</h2>
         <p>分享知识，交流技术，让每一次探索都有收获！</p>
     </div>
@@ -653,7 +429,6 @@ function explode(x, y, color) {
     }
 
     // 爆炸中心的小闪光
-
     for (let i = 0; i < 18; i++) {
         const angle = Math.random() * Math.PI * 2;
         const speed = Math.random() * 2.5;
@@ -675,7 +450,6 @@ function explode(x, y, color) {
 
 function drawRocket(r) {
     // 发射尾焰
-
     ctx.beginPath();
     ctx.moveTo(r.x, r.y);
     ctx.lineTo(r.x - r.vx * 3, r.y - r.vy * 3);
@@ -686,7 +460,6 @@ function drawRocket(r) {
     ctx.stroke();
 
     // 火箭亮点
-
     ctx.beginPath();
     ctx.arc(r.x, r.y, 2.5, 0, Math.PI * 2);
     ctx.fillStyle = "#ffffff";
@@ -711,14 +484,12 @@ function animate(timestamp) {
     ctx.clearRect(0, 0, W, H);
 
     // 定时发射烟花
-
     if (timestamp - lastLaunch > 650) {
         launchRocket();
         lastLaunch = timestamp;
     }
 
     // 更新正在升空的烟花
-
     for (let i = rockets.length - 1; i >= 0; i--) {
         const r = rockets[i];
 
@@ -728,7 +499,6 @@ function animate(timestamp) {
         drawRocket(r);
 
         // 到达指定高度后爆炸
-
         if (r.y <= r.targetY) {
             explode(r.x, r.y, r.color);
             rockets.splice(i, 1);
@@ -736,7 +506,6 @@ function animate(timestamp) {
     }
 
     // 更新爆炸后的火花
-
     for (let i = sparks.length - 1; i >= 0; i--) {
         const p = sparks[i];
 
@@ -761,7 +530,6 @@ function animate(timestamp) {
 }
 
 // 尊重设备的减少动态效果设置
-
 if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     requestAnimationFrame(animate);
 }
