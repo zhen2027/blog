@@ -167,6 +167,13 @@ nav a:hover {
     gap: 22px;
 }
 
+.category-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
 .card {
     background: linear-gradient(145deg,#ffffff,#e3f3ff);
     border: 1px solid #b9d9f0;
@@ -286,11 +293,11 @@ footer strong {
 
     <div class="grid">
 
-        <article class="card" id="windows">
+        <a class="card category-link" href="windows/index.html" id="windows">
             <div class="icon">💻</div>
             <h3>Windows 技术</h3>
             <p>Windows 系统技巧、电脑优化、系统设置和故障解决。</p>
-        </article>
+        </a>
 
         <article class="card" id="linux">
             <div class="icon">🐧</div>
