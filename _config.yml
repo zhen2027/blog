@@ -1,0 +1,27 @@
+
+markdown: kramdown
+
+defaults:
+  - scope:
+      path: "windows/posts"
+      type: "pages"
+    values:
+      layout: post
+
+  - scope:
+      path: "linux/posts"
+      type: "pages"
+    values:
+      layout: post
+
+  - scope:
+      path: "software/posts"
+      type: "pages"
+    values:
+      layout: post
+
+  - scope:
+      path: "tutorial/posts"
+      type: "pages"
+    values:
+      layout: post
