@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ page.title }} - 西部天下</title>
+<meta name="description" content="{{ page.description | default: page.title | escape }}">
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    padding: 25px 16px;
+    font-family: "Microsoft YaHei", Arial, sans-serif;
+    line-height: 1.9;
+    color: #18365a;
+    background: linear-gradient(135deg, #eaf6ff, #e7e6ff);
+}
+header {
+    max-width: 900px;
+    margin: 0 auto 25px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+header a, article a { color: #245b91; }
+article {
+    max-width: 850px;
+    margin: auto;
+    padding: 35px;
+    background: white;
+    border: 1px solid #c5dfef;
+    border-radius: 15px;
+    overflow-wrap: anywhere;
+}
+h1, h2, h3 { color: #9a6810; }
+h1 { line-height: 1.4; }
+.meta { color: #7892a8; font-size: 13px; }
+img { max-width: 100%; height: auto; border-radius: 10px; }
+pre {
+    padding: 16px;
+    overflow-x: auto;
+    background: #eef5fb;
+    border-radius: 8px;
+}
+code { overflow-wrap: anywhere; }
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #496987;
+    font-size: 13px;
+}
+</style>
+</head>
+<body>
+<header>
+    <a href="{{ '/' | relative_url }}">🚀 西部天下</a>
+    <a href="{{ page.url | split: '/' | slice: 0, 2 | join: '/' | append: '/' | relative_url }}">← 返回栏目</a>
+</header>
+
+<article>
+    <h1>{{ page.title }}</h1>
+    <p class="meta">
+        栏目：{{ page.categories | join: "、" }}
+        {% if page.date %} | 日期：{{ page.date | date: "%Y-%m-%d" }}{% endif %}
+        | 作者：西部天下
+    </p>
+    {% if page.description %}
+    <p>{{ page.description }}</p>
+    {% endif %}
+    <hr>
+    {{ content }}
+</article>
+
+<footer>© 2027 西部天下 | 用技术探索世界</footer>
+</body>
+</html>
