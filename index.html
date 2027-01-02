@@ -169,9 +169,17 @@ nav a:hover {
 
 .category-link {
     display: block;
+    position: relative;
+    z-index: 2;
     color: inherit;
     text-decoration: none;
     cursor: pointer;
+    pointer-events: auto;
+}
+
+.category-link:focus-visible {
+    outline: 3px solid #d69a28;
+    outline-offset: 4px;
 }
 
 .card {
@@ -293,7 +301,7 @@ footer strong {
 
     <div class="grid">
 
-        <a class="card category-link" href="windows/index.html" id="windows">
+        <a class="card category-link" href="/windows/" id="windows" aria-label="进入 Windows 技术文章列表">
             <div class="icon">💻</div>
             <h3>Windows 技术</h3>
             <p>Windows 系统技巧、电脑优化、系统设置和故障解决。</p>
